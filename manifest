@@ -2,7 +2,7 @@
 title=FightVault
 major_version=1
 minor_version=1
-build_version=02
+build_version=01
 
 mm_icon_focus_fhd=pkg:/images/icon.png
 mm_icon_focus_hd=pkg:/images/icon.png
