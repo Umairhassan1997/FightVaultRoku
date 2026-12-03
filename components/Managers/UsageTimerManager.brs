@@ -1,7 +1,7 @@
-' UsageTimerManager — free viewing allowance (disabled; unlimited for all users)
+' UsageTimerManager — lifetime free viewing allowance (registry-backed)
 
 function GetFreeWatchLimitSeconds() as Integer
-    return -1 ' unlimited — no free-watch cap
+    return 300 ' 5 minutes total for free users
 end function
 
 function GetUsageRegistrySection() as String
@@ -18,8 +18,23 @@ sub InitUsageTimer()
     m.global.AddField("isPlaying", "boolean", false)
     m.global.AddField("currentChannelIndex", "integer", false)
 
-    ' Unlimited viewing — do not enforce a remaining-seconds budget
-    m.global.remainingSeconds = 999999
+    limit = GetFreeWatchLimitSeconds()
+    sec = CreateObject("roRegistrySection", GetUsageRegistrySection())
+    if sec.Exists(GetUsageRegistryKey())
+        remaining = sec.Read(GetUsageRegistryKey()).ToInt()
+        ' Clamp any oversized legacy values down to the current free limit
+        if remaining > limit
+            remaining = limit
+        end if
+        if remaining < 0
+            remaining = 0
+        end if
+        m.global.remainingSeconds = remaining
+        SaveRemainingSeconds(remaining)
+    else
+        m.global.remainingSeconds = limit
+        SaveRemainingSeconds(limit)
+    end if
 
     if m.global.currentChannelIndex = invalid
         m.global.currentChannelIndex = 0
@@ -28,7 +43,13 @@ sub InitUsageTimer()
 end sub
 
 sub SaveRemainingSeconds(seconds as Integer)
+    if seconds < 0
+        seconds = 0
+    end if
     m.global.remainingSeconds = seconds
+    sec = CreateObject("roRegistrySection", GetUsageRegistrySection())
+    sec.Write(GetUsageRegistryKey(), seconds.ToStr())
+    sec.Flush()
 end sub
 
 function GetRemainingSeconds() as Integer
@@ -39,12 +60,27 @@ function GetRemainingSeconds() as Integer
 end function
 
 function HasFreeTimeRemaining() as Boolean
-    return true
+    if isUserPro()
+        return true
+    end if
+    return GetRemainingSeconds() > 0
 end function
 
-' Usage tick disabled — always allow continued playback
+' Consume one second of free time. Returns false when time is exhausted.
 function TickUsageSecond() as Boolean
-    return true
+    if isUserPro()
+        return true
+    end if
+
+    remaining = GetRemainingSeconds()
+    if remaining <= 0
+        SaveRemainingSeconds(0)
+        return false
+    end if
+
+    remaining = remaining - 1
+    SaveRemainingSeconds(remaining)
+    return remaining > 0
 end function
 
 sub PauseUsageTracking()
@@ -52,5 +88,10 @@ sub PauseUsageTracking()
 end sub
 
 sub ResumeUsageTracking()
-    m.global.isPlaying = true
+    if isUserPro()
+        return
+    end if
+    if HasFreeTimeRemaining()
+        m.global.isPlaying = true
+    end if
 end sub

@@ -1,19 +1,19 @@
 ' SubscriptionManager — subscription products and pro-user state
 
 function GetMonthlySubscriptionProductId() as String
-    return "Comfort_Couch_Monthly"
+    return "fightvaultmonthly"
 end function
 
 function GetYearlySubscriptionProductId() as String
-    return "Comfort_Couch_Yearly"
+    return "fightvaultyearly"
 end function
 
 function GetMonthlySubscriptionTitle() as String
-    return "Comfort Couch Monthly"
+    return "FightVault Monthly"
 end function
 
 function GetYearlySubscriptionTitle() as String
-    return "Comfort Couch Yearly"
+    return "FightVault Yearly"
 end function
 
 function GetMonthlySubscriptionPrice() as String
@@ -39,8 +39,11 @@ function GetAppScene() as Object
 end function
 
 function isUserPro() as Boolean
-    ' Subscriptions not offered — treat all users as unrestricted
-    return true
+    scene = GetAppScene()
+    if scene = invalid
+        return false
+    end if
+    return scene.isSubscribed = true
 end function
 
 sub OnUserBecamePro()

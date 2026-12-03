@@ -1,7 +1,7 @@
 sub init()
     InitScreenStack()
     m.top.AppLimit=7
-    m.top.isSubscribed=true
+    m.top.isSubscribed=false
     m.routedOnLaunch=false
     InitUsageTimer()
     m.global.launchRoutePending=true
@@ -20,7 +20,7 @@ sub init()
     m.global.AddField("appLaunchCount","integer",false)
     m.global.AddField("channelsArray","array",false)
     m.global.AddField("playlistArray","array",false)
-    m.global.appName="IPTV"
+    m.global.appName="FightVault"
     m.global.AddField("isFirstUse","boolean",false)
     m.global.isFirstUse=true
     m.top.Mac=GetMacAddressFromDeviceId()
@@ -184,7 +184,7 @@ sub CallMenuScreen()
 
 end sub
 
-' Routes users to Live TV after splash (no subscription / time limit)
+' Routes free/pro users to Live TV or paywall after splash + subscription check
 sub RouteOnLaunch()
     if m.routedOnLaunch=true
         return
@@ -197,7 +197,14 @@ sub RouteOnLaunch()
         m.video.visible=false
     end if
 
-    ShowLivePlayerScreen()
+    if isUserPro()
+        ShowLivePlayerScreen()
+    else if GetRemainingSeconds() <= 0
+        ' Free time already used — show paywall immediately after splash
+        ShowSubscriptionScreen()
+    else
+        ShowLivePlayerScreen()
+    end if
 end sub
 
 sub hideLandingUi()

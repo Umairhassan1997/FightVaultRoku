@@ -8,24 +8,45 @@
     </interface>
 
     <children>
-                <Rectangle width="1920" height="1080" translation="[0,0]" color="#121213" />
+        <Rectangle width="1920" height="1080" translation="[0,0]" color="#121213" />
 
-<Poster  uri="pkg:/images/subBG.png" translation="[610,74]" width="700" height="394" />
-<Poster  uri="pkg:/images/subtext.png" translation="[468,808]" width="984" height="94" />
- <Button id="btnMonthly" translation="[608,492]" height="292" minWidth="332"
+        <Poster uri="pkg:/images/subBG.png" translation="[610,74]" width="700" height="394" />
+
+        <Label
+            id="paywallAppName"
+            translation="[468,808]"
+            width="984"
+            height="50"
+            text="FightVault TV"
+            color="0xFFFFFF"
+            horizAlign="center"
+            vertAlign="center"
+            font="font:LargeBoldSystemFont" />
+
+        <Label
+            id="paywallTagline"
+            translation="[468,858]"
+            width="984"
+            height="40"
+            text="Subscribe for unlimited live TV viewing"
+            color="0xB3B3B3"
+            horizAlign="center"
+            vertAlign="center"
+            font="font:MediumSystemFont" />
+
+        <Button id="btnMonthly" translation="[608,492]" height="292" minWidth="332"
             maxWidth="332" iconUri="" focusedIconUri="" showFocusFootprint="true"
             focusBitmapUri="pkg:/images/MUF.png"
             focusFootprintBitmapUri="pkg:/images/MUUF.png" />
 
-             <Button id="btnYearly" translation="[980,492]" height="292" minWidth="332"
+        <Button id="btnYearly" translation="[980,492]" height="292" minWidth="332"
             maxWidth="332" iconUri="" focusedIconUri="" showFocusFootprint="true"
             focusBitmapUri="pkg:/images/YUF.png"
             focusFootprintBitmapUri="pkg:/images/YUUF.png" />
 
-            <Button id="btnSub" translation="[760,926]" height="80" minWidth="400"
+        <Button id="btnSub" translation="[760,926]" height="80" minWidth="400"
             maxWidth="400" iconUri="" focusedIconUri="" showFocusFootprint="true"
             focusBitmapUri="pkg:/images/btnsbsF.png"
             focusFootprintBitmapUri="pkg:/images/btnsbsUF.png" />
-
     </children>
 </component>
